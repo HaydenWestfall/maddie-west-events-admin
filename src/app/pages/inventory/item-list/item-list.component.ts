@@ -100,39 +100,46 @@ import { Item } from '../../../core/models';
 
     .filter-select {
       font-family: v.$font-ui;
-      font-size: 0.72rem;
-      letter-spacing: 1px;
+      font-size: 0.875rem;
+      letter-spacing: 0;
       color: v.$text-primary;
       background: v.$surface;
-      border: 1px solid v.$border;
-      padding: 0.6rem 0.85rem;
+      border: 1px solid v.$border-strong;
+      border-radius: v.$radius-md;
+      padding: 0.55rem 0.85rem;
       outline: none;
       cursor: pointer;
       transition: v.$transition-base;
 
-      &:focus { border-color: v.$text-primary; }
+      &:hover { border-color: v.$text-muted; }
+      &:focus { border-color: v.$action-primary; box-shadow: 0 0 0 3px v.$focus-ring; }
     }
 
     .toggle-group {
       display: flex;
-      border: 1px solid v.$border;
+      border: 1px solid v.$border-strong;
+      border-radius: v.$radius-md;
+      padding: 2px;
+      background: v.$surface;
+      gap: 2px;
     }
 
     .toggle-btn {
       background: none;
       border: none;
-      padding: 0.58rem 1rem;
+      border-radius: v.$radius-sm;
+      padding: 0.4rem 0.85rem;
       font-family: v.$font-ui;
-      font-size: 0.65rem;
-      font-weight: 400;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
       color: v.$text-secondary;
       cursor: pointer;
       transition: v.$transition-base;
 
       &.active { background: v.$action-primary; color: #fff; }
-      &:not(:last-child) { border-right: 1px solid v.$border; }
+      &:not(.active):hover { color: v.$text-primary; background: v.$surface-subtle; }
     }
 
     .item-grid {
@@ -144,16 +151,19 @@ import { Item } from '../../../core/models';
     .item-card {
       background: v.$surface;
       border: 1px solid v.$border;
+      border-radius: v.$radius-lg;
+      box-shadow: v.$shadow-sm;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: v.$transition-base;
       position: relative;
 
-      &:hover { border-color: #999; }
+      &:hover { box-shadow: v.$shadow-md; border-color: v.$border-strong; }
       &:hover .item-actions { opacity: 1; }
 
       &.inactive {
-        opacity: 0.55;
+        opacity: 0.6;
         .item-image { filter: grayscale(1); }
       }
     }
@@ -162,7 +172,7 @@ import { Item } from '../../../core/models';
       height: 160px;
       background-size: cover;
       background-position: center;
-      background-color: v.$background;
+      background-color: v.$surface-subtle;
 
       &.placeholder {
         display: flex;
@@ -174,30 +184,30 @@ import { Item } from '../../../core/models';
       }
     }
 
-    .item-body { padding: 14px 16px 12px; flex: 1; }
+    .item-body { padding: 14px 16px 14px; flex: 1; }
 
     .item-category {
-      font-size: 0.55rem;
-      font-weight: 400;
-      letter-spacing: 4px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: v.$text-secondary;
       margin-bottom: 6px;
     }
 
     .item-name {
-      font-family: v.$font-display;
-      font-style: italic;
-      font-size: 1rem;
-      font-weight: 300;
+      font-family: v.$font-ui;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: v.$text-primary;
-      line-height: 1.3;
-      margin-bottom: 8px;
+      line-height: 1.35;
+      margin-bottom: 10px;
     }
 
     .item-meta { display: flex; justify-content: space-between; align-items: baseline; }
-    .item-price { font-size: 0.82rem; font-weight: 500; color: v.$text-primary; }
-    .item-qty { font-size: 0.65rem; color: v.$text-secondary; letter-spacing: 1px; }
+    .item-price { font-size: 0.9375rem; font-weight: 600; color: v.$text-primary; }
+    .item-qty { font-size: 0.75rem; color: v.$text-secondary; letter-spacing: 0; }
 
     .item-actions {
       position: absolute;
@@ -210,8 +220,10 @@ import { Item } from '../../../core/models';
     }
 
     .action-btn {
-      background: v.$surface;
-      border: 1px solid v.$border;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(4px);
+      border: 1px solid v.$border-strong;
+      border-radius: v.$radius-sm;
       width: 32px;
       height: 32px;
       display: flex;
@@ -220,15 +232,16 @@ import { Item } from '../../../core/models';
       cursor: pointer;
       transition: v.$transition-base;
 
-      .material-symbols-outlined { font-size: 16px; color: v.$text-secondary; }
+      .material-symbols-outlined { font-size: 17px; color: v.$text-secondary; }
 
-      &:hover { border-color: v.$text-primary; }
+      &:hover { border-color: v.$text-primary; .material-symbols-outlined { color: v.$text-primary; } }
       &.danger:hover { border-color: v.$action-danger; .material-symbols-outlined { color: v.$action-danger; } }
     }
 
     .skeleton {
       height: 240px;
-      background: linear-gradient(90deg, v.$border 25%, #f5f5f5 50%, v.$border 75%);
+      border-radius: v.$radius-lg;
+      background: linear-gradient(90deg, v.$border 25%, #f2f2f4 50%, v.$border 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
     }

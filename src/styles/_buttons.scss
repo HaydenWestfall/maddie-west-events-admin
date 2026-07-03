@@ -1,6 +1,6 @@
 @use 'variables' as v;
 
-// ─── Base button reset ───────────────────────────────────────────────────────
+// ─── Base button ─────────────────────────────────────────────────────────────
 
 .btn {
   display: inline-flex;
@@ -8,21 +8,30 @@
   justify-content: center;
   gap: 6px;
   font-family: v.$font-ui;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;   // 13px
   font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: v.$radius-md;
   background: none;
-  padding: 0.65rem 1.5rem;
+  padding: 0.6rem 1rem;
   transition: v.$transition-base;
   white-space: nowrap;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px v.$focus-ring;
+  }
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  .material-symbols-outlined { font-size: 18px; }
 }
 
 // ─── Variants ────────────────────────────────────────────────────────────────
@@ -32,47 +41,48 @@
   background-color: v.$action-primary;
   color: #ffffff;
 
-  &:hover:not(:disabled) {
-    background-color: #333333;
-  }
+  &:hover:not(:disabled) { background-color: v.$action-primary-hover; }
 }
 
 .btn-outline {
   @extend .btn;
-  background-color: transparent;
-  color: v.$action-primary;
-  border: 1.5px solid v.$action-primary;
+  background-color: v.$surface;
+  color: v.$text-primary;
+  border-color: v.$border-strong;
 
-  &:hover:not(:disabled) {
-    background-color: rgba(0, 0, 0, 0.04);
-  }
+  &:hover:not(:disabled) { background-color: v.$surface-subtle; border-color: v.$text-muted; }
 }
 
 .btn-danger {
   @extend .btn;
-  background-color: transparent;
+  background-color: v.$surface;
   color: v.$action-danger;
-  border: 1.5px solid v.$action-danger;
+  border-color: rgba(197, 48, 48, 0.35);
 
-  &:hover:not(:disabled) {
-    background-color: rgba(183, 28, 28, 0.06);
-  }
+  &:hover:not(:disabled) { background-color: rgba(197, 48, 48, 0.06); border-color: v.$action-danger; }
+}
+
+.btn-danger-solid {
+  @extend .btn;
+  background-color: v.$action-danger;
+  color: #ffffff;
+
+  &:hover:not(:disabled) { background-color: #a52222; }
 }
 
 .btn-text {
   @extend .btn;
-  padding: 0;
+  padding: 0.35rem 0.5rem;
   color: v.$text-secondary;
-  letter-spacing: 2px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 500;
 
-  &:hover:not(:disabled) {
-    color: v.$text-muted;
-  }
+  &:hover:not(:disabled) { color: v.$text-primary; background-color: v.$surface-subtle; }
 }
 
 .btn-sm {
-  padding: 0.45rem 1rem;
-  font-size: 0.65rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: v.$radius-sm;
+
+  .material-symbols-outlined { font-size: 16px; }
 }

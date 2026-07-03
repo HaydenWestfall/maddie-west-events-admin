@@ -4,24 +4,24 @@
 @use 'styles/buttons';
 @use 'styles/forms';
 
-// ─── Angular Material M3 theme — brand palette (black / gold / deep red) ─────
+// ─── Angular Material M3 theme — neutral brand palette ───────────────────────
 
 $brand-primary-palette: (
   0:   #000000,
-  10:  #1a1a1a,
-  20:  #2e2e2e,
-  25:  #383838,
-  30:  #444444,
-  35:  #505050,
-  40:  #5c5c5c,
-  50:  #757575,
-  60:  #909090,
-  70:  #ababab,
-  80:  #c7c7c7,
-  90:  #e3e3e3,
-  95:  #f1f1f1,
-  98:  #f9f9f9,
-  99:  #fcfcfc,
+  10:  #18181b,
+  20:  #2e2e33,
+  25:  #38383d,
+  30:  #444449,
+  35:  #505055,
+  40:  #5c5c62,
+  50:  #757579,
+  60:  #909096,
+  70:  #ababb0,
+  80:  #c7c7cb,
+  90:  #e3e3e6,
+  95:  #f1f1f3,
+  98:  #f9f9fa,
+  99:  #fcfcfd,
   100: #ffffff,
 );
 
@@ -49,11 +49,12 @@ body {
 
 // Dialogs
 .mat-mdc-dialog-container {
-  --mdc-dialog-container-shape: 0px;
+  --mdc-dialog-container-shape: #{v.$radius-lg};
 }
 
 .mdc-dialog__surface {
-  border-radius: 0 !important;
+  border-radius: v.$radius-lg !important;
+  box-shadow: v.$shadow-lg !important;
 }
 
 // Tables
@@ -68,27 +69,25 @@ body {
 
 .mat-mdc-header-cell {
   font-family: v.$font-ui !important;
-  font-size: 0.6rem !important;
-  font-weight: 400 !important;
-  letter-spacing: 4px !important;
-  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: v.$text-secondary !important;
   border-bottom: none !important;
 }
 
 .mat-mdc-row {
   border-bottom: 1px solid v.$border !important;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease;
   cursor: pointer;
 
-  &:hover {
-    background-color: rgba(0, 0, 0, 0.02) !important;
-  }
+  &:hover { background-color: v.$surface-subtle !important; }
 }
 
 .mat-mdc-cell {
   font-family: v.$font-ui !important;
-  font-size: 0.82rem !important;
+  font-size: 0.875rem !important;
   color: v.$text-primary !important;
   border-bottom: none !important;
 }
@@ -100,9 +99,10 @@ body {
 
 .mat-mdc-tab .mdc-tab__text-label {
   font-family: v.$font-ui !important;
-  font-size: 0.65rem !important;
-  letter-spacing: 3px !important;
-  text-transform: uppercase !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 // Form fields
@@ -112,17 +112,17 @@ body {
 
 // Snackbar
 .mat-mdc-snack-bar-container {
-  --mdc-snackbar-container-shape: 0px;
+  --mdc-snackbar-container-shape: #{v.$radius-md};
   font-family: v.$font-ui !important;
-  font-size: 0.75rem !important;
-  letter-spacing: 1px !important;
+  font-size: 0.8125rem !important;
+  letter-spacing: 0 !important;
 }
 
 // Chips
 .mat-mdc-chip {
   font-family: v.$font-ui !important;
-  font-size: 0.65rem !important;
-  letter-spacing: 1px !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0 !important;
 }
 
 // ─── Utility classes ──────────────────────────────────────────────────────────
@@ -136,18 +136,16 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 32px;
-  padding-bottom: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
   border-bottom: 1px solid v.$border;
 
   .page-title {
-    h1 {
-      margin-bottom: 4px;
-    }
+    h1 { margin-bottom: 4px; }
     p {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
       color: v.$text-secondary;
-      letter-spacing: 0.5px;
+      letter-spacing: 0;
     }
   }
 }
@@ -155,6 +153,8 @@ body {
 .card {
   background: v.$surface;
   border: 1px solid v.$border;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-sm;
   padding: 24px;
 }
 
@@ -164,18 +164,13 @@ body {
   margin: 24px 0;
 }
 
-.text-secondary {
-  color: v.$text-secondary;
-}
-
-.text-muted {
-  color: v.$text-muted;
-}
+.text-secondary { color: v.$text-secondary; }
+.text-muted { color: v.$text-muted; }
 
 .label-tag {
-  font-size: 0.6rem;
-  font-weight: 400;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   color: v.$text-secondary;
 }

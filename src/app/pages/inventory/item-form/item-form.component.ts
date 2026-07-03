@@ -101,9 +101,9 @@ import { ItemService } from '../../../core/services/item.service';
     }
 
     ::ng-deep .mat-mdc-autocomplete-panel {
-      border-radius: 0 !important;
+      border-radius: v.$radius-md !important;
       border: 1px solid v.$border !important;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+      box-shadow: v.$shadow-lg !important;
     }
 
     ::ng-deep .mat-mdc-option {

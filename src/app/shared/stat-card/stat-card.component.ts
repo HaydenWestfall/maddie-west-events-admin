@@ -18,39 +18,42 @@ import { Component, input } from '@angular/core';
     .stat-card {
       background: v.$surface;
       border: 1px solid v.$border;
-      padding: 28px 24px;
+      border-radius: v.$radius-lg;
+      box-shadow: v.$shadow-sm;
+      padding: 20px 22px;
       transition: v.$transition-base;
 
       &.clickable {
         cursor: pointer;
-        &:hover { border-color: #999; }
+        &:hover { box-shadow: v.$shadow-md; border-color: v.$border-strong; }
       }
     }
 
     .stat-label {
       font-family: v.$font-ui;
-      font-size: 0.6rem;
-      font-weight: 400;
-      letter-spacing: 5px;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
       color: v.$text-secondary;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .stat-value {
-      font-family: v.$font-display;
-      font-style: italic;
-      font-size: 2.8rem;
-      font-weight: 300;
+      font-family: v.$font-ui;
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
       color: v.$text-primary;
-      line-height: 1;
-      margin-bottom: 8px;
+      line-height: 1.1;
+      margin-bottom: 6px;
     }
 
     .stat-subtext {
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: v.$text-muted;
-      letter-spacing: 0.5px;
+      letter-spacing: 0;
     }
   `]
 })

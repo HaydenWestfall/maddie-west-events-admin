@@ -23,7 +23,8 @@ import { Component, input } from '@angular/core';
 
     .header {
       height: v.$header-height;
-      background: v.$surface;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(8px);
       border-bottom: 1px solid v.$border;
       display: flex;
       align-items: center;
@@ -43,18 +44,18 @@ import { Component, input } from '@angular/core';
     .page-info {
       display: flex;
       align-items: baseline;
-      gap: 16px;
+      gap: 12px;
 
       h1 {
-        font-size: 1.05rem;
-        font-style: italic;
-        font-weight: 300;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
       }
 
       p {
-        font-size: 0.7rem;
+        font-size: 0.8125rem;
         color: v.$text-secondary;
-        letter-spacing: 1px;
+        letter-spacing: 0;
       }
     }
 

@@ -120,8 +120,7 @@ import { DashboardStats, RentalRequest } from '../../core/models';
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
-      cursor: pointer;
+      margin-bottom: 20px;
     }
 
     .panels-grid {
@@ -134,7 +133,7 @@ import { DashboardStats, RentalRequest } from '../../core/models';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .mini-table {
@@ -142,10 +141,10 @@ import { DashboardStats, RentalRequest } from '../../core/models';
       border-collapse: collapse;
 
       th {
-        font-size: 0.6rem;
-        font-weight: 400;
-        letter-spacing: 4px;
-        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
         color: v.$text-secondary;
         text-align: left;
         padding: 0 0 12px;
@@ -153,14 +152,14 @@ import { DashboardStats, RentalRequest } from '../../core/models';
       }
 
       td {
-        font-size: 0.8rem;
+        font-size: 0.875rem;
         color: v.$text-primary;
-        padding: 12px 0;
+        padding: 13px 0;
         border-bottom: 1px solid v.$border;
       }
 
       tr:last-child td { border-bottom: none; }
-      tbody tr { cursor: pointer; transition: background 0.2s; }
+      tbody tr { cursor: pointer; transition: color 0.15s; }
       tbody tr:hover td { color: v.$text-secondary; }
     }
 
@@ -169,47 +168,53 @@ import { DashboardStats, RentalRequest } from '../../core/models';
     .upcoming-item {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 14px 0;
+      gap: 14px;
+      padding: 12px 0;
       border-bottom: 1px solid v.$border;
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: v.$transition-base;
 
       &:last-child { border-bottom: none; }
-      &:hover { opacity: 0.7; }
+      &:hover { opacity: 0.72; }
     }
 
     .upcoming-date {
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 36px;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
+      background: v.$surface-subtle;
+      border: 1px solid v.$border;
+      border-radius: v.$radius-md;
     }
 
     .date-month {
-      font-size: 0.55rem;
-      font-weight: 500;
-      letter-spacing: 2px;
+      font-size: 0.5625rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: v.$text-secondary;
     }
 
     .date-day {
-      font-family: v.$font-display;
-      font-size: 1.4rem;
-      font-weight: 300;
+      font-family: v.$font-ui;
+      font-size: 1.15rem;
+      font-weight: 600;
       color: v.$text-primary;
-      line-height: 1;
+      line-height: 1.1;
     }
 
     .upcoming-info { flex: 1; }
-    .upcoming-name { font-size: 0.82rem; color: v.$text-primary; }
-    .upcoming-items { font-size: 0.68rem; color: v.$text-secondary; margin-top: 2px; letter-spacing: 0.5px; }
+    .upcoming-name { font-size: 0.875rem; font-weight: 500; color: v.$text-primary; }
+    .upcoming-items { font-size: 0.75rem; color: v.$text-secondary; margin-top: 2px; letter-spacing: 0; }
 
     .empty-state {
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       color: v.$text-muted;
-      padding: 24px 0;
+      padding: 28px 0;
       text-align: center;
     }
 

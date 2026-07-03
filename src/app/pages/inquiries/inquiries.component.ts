@@ -77,18 +77,18 @@ type Tab = 'all' | RentalRequestStatus;
       display: flex;
       border-bottom: 1px solid v.$border;
       margin-bottom: 20px;
-      gap: 0;
+      gap: 4px;
     }
 
     .tab {
       background: none;
       border: none;
-      padding: 12px 20px;
+      padding: 11px 14px;
       font-family: v.$font-ui;
-      font-size: 0.62rem;
-      font-weight: 400;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
       color: v.$text-secondary;
       cursor: pointer;
       border-bottom: 2px solid transparent;
@@ -96,18 +96,25 @@ type Tab = 'all' | RentalRequestStatus;
       transition: v.$transition-base;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
 
       &:hover { color: v.$text-primary; }
       &.active { color: v.$text-primary; border-bottom-color: v.$text-primary; }
     }
 
     .tab-badge {
-      background: v.$status-pending;
-      color: #fff;
-      font-size: 0.55rem;
-      padding: 1px 6px;
-      font-weight: 500;
+      background: #fdf6e3;
+      color: v.$status-pending;
+      border: 1px solid #f2e2b8;
+      font-size: 0.6875rem;
+      padding: 0 6px;
+      min-width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: v.$radius-pill;
+      font-weight: 600;
     }
 
     .data-table {
@@ -115,27 +122,31 @@ type Tab = 'all' | RentalRequestStatus;
       border-collapse: collapse;
 
       th {
-        font-size: 0.6rem;
-        font-weight: 400;
-        letter-spacing: 4px;
-        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
         color: v.$text-secondary;
         text-align: left;
-        padding: 16px 20px;
+        padding: 13px 20px;
+        background: v.$surface-subtle;
         border-bottom: 1px solid v.$border;
         white-space: nowrap;
+
+        &:first-child { border-top-left-radius: v.$radius-lg; }
+        &:last-child { border-top-right-radius: v.$radius-lg; }
       }
 
       td {
-        font-size: 0.82rem;
+        font-size: 0.875rem;
         color: v.$text-primary;
-        padding: 16px 20px;
+        padding: 14px 20px;
         border-bottom: 1px solid v.$border;
       }
 
       tbody tr:last-child td { border-bottom: none; }
       tbody tr { cursor: pointer; transition: background 0.15s; }
-      tbody tr:hover { background: rgba(0,0,0,0.018); }
+      tbody tr:hover { background: v.$surface-subtle; }
     }
 
     .td-name { font-weight: 500; }

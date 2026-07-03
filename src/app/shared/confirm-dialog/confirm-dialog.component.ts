@@ -43,26 +43,30 @@ export interface ConfirmDialogData {
     @use '../../../styles/variables' as v;
 
     .dialog {
-      min-width: 400px;
+      min-width: 420px;
+      max-width: 480px;
       background: v.$surface;
     }
 
     .dialog-header {
-      padding: 28px 32px 0;
-      h2 { font-size: 1.1rem; font-style: italic; }
+      padding: 24px 28px 0;
+      h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
     }
 
     .dialog-body {
-      padding: 16px 32px 24px;
-      p { font-size: 0.82rem; color: v.$text-secondary; line-height: 1.6; }
+      padding: 12px 28px 22px;
+      p { font-size: 0.875rem; color: v.$text-secondary; line-height: 1.6; }
     }
 
     .dialog-actions {
-      padding: 16px 32px 28px;
+      padding: 16px 28px;
       display: flex;
       justify-content: flex-end;
-      gap: 12px;
+      gap: 10px;
       border-top: 1px solid v.$border;
+      background: v.$surface-subtle;
+      border-bottom-left-radius: v.$radius-lg;
+      border-bottom-right-radius: v.$radius-lg;
     }
   `]
 })

@@ -1,61 +1,65 @@
 @use 'variables' as v;
 
-// ─── Brand form inputs (border-bottom only, like customer site) ──────────────
+// ─── Bordered form inputs (modern SaaS) ──────────────────────────────────────
 
 .field-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 
   label {
     font-family: v.$font-ui;
-    font-size: 0.6rem;
-    font-weight: 400;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: v.$text-secondary;
+    font-size: 0.8125rem;   // 13px
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: v.$text-primary;
   }
 
   input,
   select,
   textarea {
     font-family: v.$font-ui;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     font-weight: 400;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     color: v.$text-primary;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid v.$text-primary;
-    padding: 0.5rem 0;
+    background: v.$surface;
+    border: 1px solid v.$border-strong;
+    border-radius: v.$radius-md;
+    padding: 0.6rem 0.75rem;
     outline: none;
     width: 100%;
     transition: v.$transition-base;
 
     &::placeholder {
       color: v.$text-muted;
-      font-weight: 300;
+      font-weight: 400;
     }
 
+    &:hover:not(:focus) { border-color: v.$text-muted; }
+
     &:focus {
-      border-bottom-color: v.$action-primary;
+      border-color: v.$action-primary;
+      box-shadow: 0 0 0 3px v.$focus-ring;
     }
 
     &.invalid {
-      border-bottom-color: v.$action-danger;
+      border-color: v.$action-danger;
+      &:focus { box-shadow: 0 0 0 3px rgba(197, 48, 48, 0.12); }
     }
   }
 
   textarea {
     resize: vertical;
-    min-height: 80px;
+    min-height: 88px;
     line-height: 1.5;
   }
 
   .field-error {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     color: v.$action-danger;
-    letter-spacing: 0.5px;
+    letter-spacing: 0;
   }
 }
 
@@ -63,21 +67,23 @@
 
 .search-input {
   font-family: v.$font-ui;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
+  font-size: 0.875rem;
+  letter-spacing: 0;
   color: v.$text-primary;
   background: v.$surface;
-  border: 1px solid v.$border;
-  padding: 0.6rem 0.85rem;
+  border: 1px solid v.$border-strong;
+  border-radius: v.$radius-md;
+  padding: 0.55rem 0.85rem;
   outline: none;
   transition: v.$transition-base;
   width: 100%;
 
-  &::placeholder {
-    color: v.$text-muted;
-  }
+  &::placeholder { color: v.$text-muted; }
+
+  &:hover:not(:focus) { border-color: v.$text-muted; }
 
   &:focus {
-    border-color: v.$text-primary;
+    border-color: v.$action-primary;
+    box-shadow: 0 0 0 3px v.$focus-ring;
   }
 }

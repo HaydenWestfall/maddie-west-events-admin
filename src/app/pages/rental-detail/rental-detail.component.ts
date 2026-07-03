@@ -180,52 +180,53 @@ import { RentalRequest, RentalLineItem } from '../../core/models';
     }
 
     .info-label {
-      font-size: 0.62rem;
+      font-size: 0.8125rem;
       color: v.$text-secondary;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
-    .info-value { font-size: 0.82rem; color: v.$text-primary; }
+    .info-value { font-size: 0.875rem; color: v.$text-primary; font-weight: 500; text-align: right; }
 
-    .denial-card { background: rgba(183,28,28,0.03); border-color: rgba(183,28,28,0.2); }
-    .denial-text { font-size: 0.82rem; color: v.$text-secondary; font-style: italic; margin-top: 8px; }
+    .denial-card { background: rgba(197,48,48,0.03); border-color: rgba(197,48,48,0.2); }
+    .denial-text { font-size: 0.875rem; color: v.$text-secondary; margin-top: 8px; line-height: 1.6; }
 
     .items-table {
       width: 100%;
       border-collapse: collapse;
 
       th {
-        font-size: 0.6rem;
-        font-weight: 400;
-        letter-spacing: 4px;
-        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
         color: v.$text-secondary;
         text-align: left;
         padding: 0 0 12px;
         border-bottom: 1px solid v.$border;
       }
 
-      td { font-size: 0.82rem; padding: 12px 0; border-bottom: 1px solid v.$border; }
+      td { font-size: 0.875rem; padding: 12px 0; border-bottom: 1px solid v.$border; }
       tr:last-child td { border-bottom: none; }
     }
 
     .td-secondary { color: v.$text-secondary; }
 
-    .total-row { border-top: 2px solid v.$text-primary !important; }
+    .total-row { border-top: 1.5px solid v.$border-strong !important; }
     .total-label {
-      font-size: 0.62rem;
+      font-size: 0.8125rem;
       font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      letter-spacing: 0;
+      text-transform: none;
       color: v.$text-secondary;
       padding-top: 14px !important;
     }
     .total-value {
-      font-family: v.$font-display;
-      font-style: italic;
-      font-size: 1.2rem;
-      font-weight: 300;
+      font-family: v.$font-ui;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
       padding-top: 14px !important;
     }
 
@@ -236,7 +237,7 @@ import { RentalRequest, RentalLineItem } from '../../core/models';
     }
 
     .action-hint {
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       color: v.$text-secondary;
       line-height: 1.6;
     }
@@ -251,9 +252,9 @@ import { RentalRequest, RentalLineItem } from '../../core/models';
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 500;
-      letter-spacing: 1px;
+      letter-spacing: 0;
 
       .material-symbols-outlined { font-size: 20px; }
 
@@ -265,6 +266,7 @@ import { RentalRequest, RentalLineItem } from '../../core/models';
       height: 400px;
       background: v.$surface;
       border: 1px solid v.$border;
+      border-radius: v.$radius-lg;
     }
   `]
 })

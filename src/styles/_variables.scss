@@ -1,34 +1,55 @@
 // ─── Colors ─────────────────────────────────────────────────────────────────
+// Neutral, modern SaaS palette. Monochrome brand identity kept for actions.
 
-$background:     #fafafa;
+$background:     #f7f7f8;
 $surface:        #ffffff;
-$sidebar-bg:     #111111;
-$border:         #e5e5e5;
+$surface-subtle: #fbfbfc;
+$sidebar-bg:     #18181b;
+$border:         #e6e6e9;
+$border-strong:  #d5d5da;
 
-$text-primary:   #393939;
-$text-secondary: #868686;
-$text-muted:     #bababa;
+$text-primary:   #1a1a1e;
+$text-secondary: #6b6b74;
+$text-muted:     #9a9aa3;
 
-$status-pending:  #b8860b;
-$status-approved: #2e7d32;
-$status-paid:     #1a237e;
-$status-denied:   #b71c1c;
+// Status — soft SaaS tones (bg / fg pairs defined in components)
+$status-pending:  #b7791f;
+$status-approved: #2f855a;
+$status-paid:     #2b6cb0;
+$status-denied:   #c53030;
 
-$action-primary:  #111111;
-$action-danger:   #b71c1c;
+$action-primary:  #18181b;
+$action-primary-hover: #2e2e33;
+$action-danger:   #c53030;
+
+// Focus ring
+$focus-ring:      rgba(24, 24, 27, 0.12);
 
 // ─── Typography ─────────────────────────────────────────────────────────────
+// Single modern family. No self-hosted custom fonts.
 
-$font-display: 'Didot', 'Didot LT Std', 'Hoefler Text', 'Garamond', 'Times New Roman', serif;
-$font-ui:      'Montserrat', system-ui, -apple-system, sans-serif;
+$font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// ─── Radius ─────────────────────────────────────────────────────────────────
+
+$radius-sm:  6px;
+$radius-md:  8px;
+$radius-lg:  12px;
+$radius-pill: 999px;
+
+// ─── Elevation ──────────────────────────────────────────────────────────────
+
+$shadow-sm: 0 1px 2px rgba(16, 16, 20, 0.04);
+$shadow-md: 0 1px 3px rgba(16, 16, 20, 0.06), 0 1px 2px rgba(16, 16, 20, 0.04);
+$shadow-lg: 0 8px 24px rgba(16, 16, 20, 0.10), 0 2px 6px rgba(16, 16, 20, 0.05);
 
 // ─── Spacing ─────────────────────────────────────────────────────────────────
 
-$sidebar-width:   240px;
-$header-height:   64px;
-$content-padding: 32px;
+$sidebar-width:   248px;
+$header-height:   60px;
+$content-padding: 28px;
 
 // ─── Transitions ─────────────────────────────────────────────────────────────
 
-$transition-base: all 0.3s ease;
-$transition-slow: all 0.4s ease;
+$transition-base: all 0.15s ease;
+$transition-slow: all 0.25s ease;

@@ -68,33 +68,36 @@ const GOOGLE_CLIENT_ID =
       .login-card {
         background: v.$surface;
         border: 1px solid v.$border;
+        border-radius: v.$radius-lg;
+        box-shadow: v.$shadow-md;
         width: 100%;
-        max-width: 380px;
+        max-width: 400px;
+        overflow: hidden;
       }
 
       .login-brand {
-        padding: 40px 40px 32px;
+        padding: 40px 40px 28px;
         text-align: center;
       }
 
       .brand-name {
         display: block;
-        font-family: v.$font-display;
-        font-style: italic;
-        font-size: 1.6rem;
-        font-weight: 300;
+        font-family: v.$font-ui;
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
         color: v.$text-primary;
       }
 
       .brand-sub {
         display: block;
         font-family: v.$font-ui;
-        font-size: 0.55rem;
-        font-weight: 400;
-        letter-spacing: 6px;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: v.$text-secondary;
-        margin-top: 6px;
+        margin-top: 8px;
       }
 
       .login-divider {
@@ -111,19 +114,20 @@ const GOOGLE_CLIENT_ID =
       }
 
       .login-hint {
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         color: v.$text-secondary;
         text-align: center;
         line-height: 1.6;
       }
 
       .login-error {
-        font-size: 0.72rem;
+        font-size: 0.8125rem;
         color: v.$action-danger;
         text-align: center;
         padding: 10px 16px;
-        border: 1px solid rgba(183, 28, 28, 0.2);
-        background: rgba(183, 28, 28, 0.04);
+        border: 1px solid rgba(197, 48, 48, 0.2);
+        border-radius: v.$radius-md;
+        background: rgba(197, 48, 48, 0.04);
         width: 100%;
       }
 
@@ -134,10 +138,10 @@ const GOOGLE_CLIENT_ID =
       }
 
       .login-footer {
-        margin-top: 32px;
-        font-size: 0.62rem;
+        margin-top: 28px;
+        font-size: 0.75rem;
         color: v.$text-muted;
-        letter-spacing: 1px;
+        letter-spacing: 0;
       }
     `,
   ],
