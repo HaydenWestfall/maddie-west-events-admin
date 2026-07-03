@@ -1,1 +1,181 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use 'styles/variables' as v;
+@use 'styles/typography';
+@use 'styles/buttons';
+@use 'styles/forms';
+
+// ─── Angular Material M3 theme — brand palette (black / gold / deep red) ─────
+
+$brand-primary-palette: (
+  0:   #000000,
+  10:  #1a1a1a,
+  20:  #2e2e2e,
+  25:  #383838,
+  30:  #444444,
+  35:  #505050,
+  40:  #5c5c5c,
+  50:  #757575,
+  60:  #909090,
+  70:  #ababab,
+  80:  #c7c7c7,
+  90:  #e3e3e3,
+  95:  #f1f1f1,
+  98:  #f9f9f9,
+  99:  #fcfcfc,
+  100: #ffffff,
+);
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      primary: $brand-primary-palette,
+    ),
+    typography: v.$font-ui,
+    density: -1,
+  ));
+}
+
+body {
+  color-scheme: light;
+  background-color: v.$background;
+  color: v.$text-primary;
+  margin: 0;
+  height: 100%;
+  font-family: v.$font-ui;
+}
+
+// ─── Material component overrides ─────────────────────────────────────────────
+
+// Dialogs
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-shape: 0px;
+}
+
+.mdc-dialog__surface {
+  border-radius: 0 !important;
+}
+
+// Tables
+.mat-mdc-table {
+  background: v.$surface !important;
+  font-family: v.$font-ui !important;
+}
+
+.mat-mdc-header-row {
+  border-bottom: 1px solid v.$border !important;
+}
+
+.mat-mdc-header-cell {
+  font-family: v.$font-ui !important;
+  font-size: 0.6rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+  color: v.$text-secondary !important;
+  border-bottom: none !important;
+}
+
+.mat-mdc-row {
+  border-bottom: 1px solid v.$border !important;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.02) !important;
+  }
+}
+
+.mat-mdc-cell {
+  font-family: v.$font-ui !important;
+  font-size: 0.82rem !important;
+  color: v.$text-primary !important;
+  border-bottom: none !important;
+}
+
+// Tabs
+.mat-mdc-tab-labels {
+  border-bottom: 1px solid v.$border;
+}
+
+.mat-mdc-tab .mdc-tab__text-label {
+  font-family: v.$font-ui !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+}
+
+// Form fields
+.mat-mdc-form-field {
+  font-family: v.$font-ui !important;
+}
+
+// Snackbar
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-shape: 0px;
+  font-family: v.$font-ui !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 1px !important;
+}
+
+// Chips
+.mat-mdc-chip {
+  font-family: v.$font-ui !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 1px !important;
+}
+
+// ─── Utility classes ──────────────────────────────────────────────────────────
+
+.page-container {
+  padding: v.$content-padding;
+  max-width: 1400px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid v.$border;
+
+  .page-title {
+    h1 {
+      margin-bottom: 4px;
+    }
+    p {
+      font-size: 0.75rem;
+      color: v.$text-secondary;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+.card {
+  background: v.$surface;
+  border: 1px solid v.$border;
+  padding: 24px;
+}
+
+.divider {
+  height: 1px;
+  background: v.$border;
+  margin: 24px 0;
+}
+
+.text-secondary {
+  color: v.$text-secondary;
+}
+
+.text-muted {
+  color: v.$text-muted;
+}
+
+.label-tag {
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: v.$text-secondary;
+}

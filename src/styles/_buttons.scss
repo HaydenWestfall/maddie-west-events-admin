@@ -1,0 +1,78 @@
+@use 'variables' as v;
+
+// ─── Base button reset ───────────────────────────────────────────────────────
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: v.$font-ui;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0.65rem 1.5rem;
+  transition: v.$transition-base;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ─── Variants ────────────────────────────────────────────────────────────────
+
+.btn-primary {
+  @extend .btn;
+  background-color: v.$action-primary;
+  color: #ffffff;
+
+  &:hover:not(:disabled) {
+    background-color: #333333;
+  }
+}
+
+.btn-outline {
+  @extend .btn;
+  background-color: transparent;
+  color: v.$action-primary;
+  border: 1.5px solid v.$action-primary;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+}
+
+.btn-danger {
+  @extend .btn;
+  background-color: transparent;
+  color: v.$action-danger;
+  border: 1.5px solid v.$action-danger;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(183, 28, 28, 0.06);
+  }
+}
+
+.btn-text {
+  @extend .btn;
+  padding: 0;
+  color: v.$text-secondary;
+  letter-spacing: 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover:not(:disabled) {
+    color: v.$text-muted;
+  }
+}
+
+.btn-sm {
+  padding: 0.45rem 1rem;
+  font-size: 0.65rem;
+}

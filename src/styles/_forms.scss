@@ -1,0 +1,83 @@
+@use 'variables' as v;
+
+// ─── Brand form inputs (border-bottom only, like customer site) ──────────────
+
+.field-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-family: v.$font-ui;
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: v.$text-secondary;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: v.$font-ui;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: v.$text-primary;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid v.$text-primary;
+    padding: 0.5rem 0;
+    outline: none;
+    width: 100%;
+    transition: v.$transition-base;
+
+    &::placeholder {
+      color: v.$text-muted;
+      font-weight: 300;
+    }
+
+    &:focus {
+      border-bottom-color: v.$action-primary;
+    }
+
+    &.invalid {
+      border-bottom-color: v.$action-danger;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  .field-error {
+    font-size: 0.65rem;
+    color: v.$action-danger;
+    letter-spacing: 0.5px;
+  }
+}
+
+// ─── Search input ─────────────────────────────────────────────────────────────
+
+.search-input {
+  font-family: v.$font-ui;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: v.$text-primary;
+  background: v.$surface;
+  border: 1px solid v.$border;
+  padding: 0.6rem 0.85rem;
+  outline: none;
+  transition: v.$transition-base;
+  width: 100%;
+
+  &::placeholder {
+    color: v.$text-muted;
+  }
+
+  &:focus {
+    border-color: v.$text-primary;
+  }
+}
