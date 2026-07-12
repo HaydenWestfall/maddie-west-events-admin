@@ -108,4 +108,26 @@ export class RentalDetailComponent implements OnInit {
         });
       });
   }
+
+  cancel(): void {
+    this.dialog
+      .open(ConfirmDialogComponent, {
+        data: {
+          title: 'Cancel Rental',
+          message: `Cancel ${this.rental()!.requester.name}'s rental? The reserved items will be freed and a notification email will be sent to the customer.`,
+          confirmLabel: 'Cancel Rental',
+          cancelLabel: 'Go Back',
+          dangerous: true,
+          reasonField: { label: 'Reason (optional)', placeholder: 'Add a note for the customer...' },
+        } as ConfirmDialogData,
+      })
+      .afterClosed()
+      .subscribe((result) => {
+        if (!result?.confirmed) return;
+        this.rentalService.cancel(this.rental()!._id, result.reason ?? '').subscribe({
+          next: (updated) => { this.rental.set(updated); this.snackBar.open('Rental cancelled', '', { duration: 3000 }); },
+          error: () => this.snackBar.open('Failed to cancel rental', '', { duration: 3000 }),
+        });
+      });
+  }
 }

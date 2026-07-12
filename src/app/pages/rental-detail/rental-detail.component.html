@@ -119,6 +119,7 @@
                 This inquiry has been approved. Mark it as paid once the customer completes their Venmo payment.
               </p>
               <div class="action-buttons">
+                <button class="btn-danger" (click)="cancel()">Cancel Rental</button>
                 <button class="btn-primary" (click)="markPaid()">Mark as Paid</button>
               </div>
             }
@@ -132,6 +133,9 @@
               <div class="status-confirmation paid">
                 <span class="material-symbols-outlined">paid</span>
                 This booking has been paid.
+              </div>
+              <div class="action-buttons" style="margin-top: 16px;">
+                <button class="btn-danger" (click)="cancel()">Cancel Rental</button>
               </div>
             }
             @case ('CANCELLED') {

@@ -91,4 +91,10 @@ export class RentalService {
       .post<{ success: boolean; data: RentalRequest }>(`${API}/${id}/mark-paid`, {})
       .pipe(map((r) => r.data));
   }
+
+  cancel(id: string, reason: string): Observable<RentalRequest> {
+    return this.http
+      .post<{ success: boolean; data: RentalRequest }>(`${API}/${id}/cancel`, { reason })
+      .pipe(map((r) => r.data));
+  }
 }
