@@ -1,0 +1,99 @@
+<app-header [title]="isEdit() ? 'Edit Item' : 'New Item'" [subtitle]="isEdit() ? 'Update item details' : 'Add to inventory'">
+  <button class="btn-outline btn-sm" (click)="router.navigate(['/inventory'])">Cancel</button>
+</app-header>
+
+<div class="page-container">
+  <div class="form-container">
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="field-wrapper full-width">
+          <label>Item Name *</label>
+          <input formControlName="name" type="text" placeholder="e.g. Vintage Wooden Arch" [class.invalid]="showError('name')" />
+          @if (showError('name')) { <span class="field-error">Name is required</span> }
+        </div>
+
+        <div class="field-wrapper">
+          <label>Category</label>
+          <input
+            formControlName="category"
+            type="text"
+            placeholder="e.g. Arches & Backdrops"
+            [matAutocomplete]="auto"
+          />
+          <mat-autocomplete #auto="matAutocomplete">
+            @for (cat of filteredCategories(); track cat) {
+              <mat-option [value]="cat">{{ cat }}</mat-option>
+            }
+          </mat-autocomplete>
+        </div>
+
+        <div class="field-wrapper">
+          <label>Price (USD) *</label>
+          <input formControlName="price" type="number" min="0" step="0.01" placeholder="0.00" [class.invalid]="showError('price')" />
+          @if (showError('price')) { <span class="field-error">A valid price is required</span> }
+        </div>
+
+        <div class="field-wrapper">
+          <label>Total Quantity</label>
+          <input formControlName="totalQuantity" type="number" min="1" placeholder="1" />
+        </div>
+
+        <div class="field-wrapper full-width">
+          <label>Description</label>
+          <textarea formControlName="description" rows="4" placeholder="Describe this item..."></textarea>
+        </div>
+
+        <div class="field-wrapper full-width">
+          <label>Images</label>
+          <div
+            class="uploader"
+            [class.dragover]="dragging()"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+          >
+            @for (img of images(); track img; let i = $index) {
+              <div class="thumb" [class.primary]="i === 0">
+                <img [src]="img" alt="" />
+                @if (i === 0) { <span class="primary-tag">Primary</span> }
+                <button type="button" class="remove" (click)="removeImage(i)" aria-label="Remove image">
+                  <span class="material-symbols-outlined">close</span>
+                </button>
+              </div>
+            }
+
+            <button type="button" class="add-tile" (click)="fileInput.click()" [disabled]="uploading()">
+              @if (uploading()) {
+                <span class="material-symbols-outlined spin">progress_activity</span>
+                <span>Uploading...</span>
+              } @else {
+                <span class="material-symbols-outlined">add_photo_alternate</span>
+                <span>Add images</span>
+              }
+            </button>
+          </div>
+          <input
+            #fileInput
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+            multiple
+            hidden
+            (change)="onFilesSelected($event)"
+          />
+          <span class="hint">First image is used as the primary thumbnail. Drag & drop or click to add. Max 10&nbsp;MB each.</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        @if (isEdit()) {
+          <button type="button" class="btn-outline btn-sm" (click)="router.navigate(['/inventory'])">
+            Discard Changes
+          </button>
+        }
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : (isEdit() ? 'Save Changes' : 'Create Item') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<app-header title="Inventory" subtitle="Rental items">
+  <button class="btn-primary btn-sm" (click)="router.navigate(['/inventory/new'])">
+    <span class="material-symbols-outlined" style="font-size: 16px;">add</span>
+    Add Item
+  </button>
+</app-header>
+
+<div class="page-container">
+  <div class="filters-row">
+    <input class="search-input" type="text" placeholder="Search items..." [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" style="max-width: 280px;" />
+
+    <select class="filter-select" [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+      <option value="">All Categories</option>
+      @for (cat of categories(); track cat) {
+        <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+
+    <div class="toggle-group">
+      <button class="toggle-btn" [class.active]="!showInactive()" (click)="setView(false)">Active</button>
+      <button class="toggle-btn" [class.active]="showInactive()" (click)="setView(true)">Inactive</button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="item-grid">
+      @for (i of [1,2,3,4,5,6,7,8]; track i) {
+        <div class="item-card skeleton"></div>
+      }
+    </div>
+  } @else if (filteredItems().length === 0) {
+    <div class="empty-state">
+      <span class="material-symbols-outlined empty-icon">inventory_2</span>
+      <p>No items found.</p>
+      @if (!showInactive()) {
+        <button class="btn-outline btn-sm" (click)="router.navigate(['/inventory/new'])">Add your first item</button>
+      }
+    </div>
+  } @else {
+    <div class="item-grid">
+      @for (item of filteredItems(); track item._id) {
+        <div class="item-card" [class.inactive]="!item.active">
+          @if (item.images?.[0]) {
+            <div class="item-image" [style.backgroundImage]="'url(' + item.images[0] + ')'"></div>
+          } @else {
+            <div class="item-image placeholder">
+              <span class="material-symbols-outlined">image</span>
+            </div>
+          }
+          <div class="item-body">
+            @if (item.category) {
+              <div class="item-category">{{ item.category }}</div>
+            }
+            <div class="item-name">{{ item.name }}</div>
+            <div class="item-meta">
+              <span class="item-price">{{ item.price | currency }}</span>
+              <span class="item-qty">Qty: {{ item.totalQuantity }}</span>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="action-btn" (click)="router.navigate(['/inventory', item._id, 'edit'])" title="Edit">
+              <span class="material-symbols-outlined">edit</span>
+            </button>
+            <button class="action-btn" [class.danger]="item.active" (click)="toggleActive(item)" [title]="item.active ? 'Deactivate' : 'Restore'">
+              <span class="material-symbols-outlined">{{ item.active ? 'archive' : 'unarchive' }}</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

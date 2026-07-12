@@ -6,16 +6,66 @@ import { RentalRequest, RentalRequestStatus } from '../models';
 
 const API = '/api/admin/rental-requests';
 
+export type RentalSortKey =
+  | 'customer'
+  | 'email'
+  | 'eventDate'
+  | 'items'
+  | 'total'
+  | 'status'
+  | 'submitted';
+
+export interface RentalQuery {
+  page?: number; // 1-based
+  limit?: number;
+  status?: RentalRequestStatus | '';
+  search?: string;
+  customer?: string;
+  email?: string;
+  dateFrom?: string; // yyyy-MM-dd
+  dateTo?: string; // yyyy-MM-dd
+  sort?: RentalSortKey;
+  dir?: 'asc' | 'desc';
+}
+
+export interface PaginationMeta {
+  current: number;
+  pages: number;
+  limit: number;
+  total: number;
+}
+
+export interface PageResult<T> {
+  data: T[];
+  pagination: PaginationMeta;
+}
+
 @Injectable({ providedIn: 'root' })
 export class RentalService {
   private http = inject(HttpClient);
 
-  getAll(status?: RentalRequestStatus): Observable<RentalRequest[]> {
-    let params = new HttpParams().set('limit', '200');
-    if (status) params = params.set('status', status);
+  /** Server-side filtered, sorted and paginated list of rental requests. */
+  search(query: RentalQuery): Observable<PageResult<RentalRequest>> {
+    let params = new HttpParams();
+    const set = (key: string, value: unknown) => {
+      if (value !== undefined && value !== null && value !== '') {
+        params = params.set(key, String(value));
+      }
+    };
+    set('page', query.page);
+    set('limit', query.limit);
+    set('status', query.status);
+    set('search', query.search);
+    set('customer', query.customer);
+    set('email', query.email);
+    set('dateFrom', query.dateFrom);
+    set('dateTo', query.dateTo);
+    set('sort', query.sort);
+    set('dir', query.dir);
+
     return this.http
-      .get<{ success: boolean; data: RentalRequest[] }>(API, { params })
-      .pipe(map((r) => r.data));
+      .get<{ success: boolean; data: RentalRequest[]; pagination: PaginationMeta }>(API, { params })
+      .pipe(map((r) => ({ data: r.data, pagination: r.pagination })));
   }
 
   getById(id: string): Observable<RentalRequest> {
@@ -36,9 +86,9 @@ export class RentalService {
       .pipe(map((r) => r.data));
   }
 
-  cancel(id: string): Observable<RentalRequest> {
+  markPaid(id: string): Observable<RentalRequest> {
     return this.http
-      .post<{ success: boolean; data: RentalRequest }>(`${API}/${id}/cancel`, {})
+      .post<{ success: boolean; data: RentalRequest }>(`${API}/${id}/mark-paid`, {})
       .pipe(map((r) => r.data));
   }
 }

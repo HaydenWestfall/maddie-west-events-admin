@@ -1,0 +1,142 @@
+<app-header title="Inquiries" subtitle="Manage rental requests" />
+
+<div class="page-container">
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="material-symbols-outlined search-icon">search</span>
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Search by customer, email, item or status..."
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event); page.set(0)"
+      />
+      @if (search()) {
+        <button class="search-clear" (click)="search.set(''); page.set(0)" title="Clear search">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      }
+    </div>
+
+    <button class="btn-outline btn-sm filter-toggle" [class.on]="showFilters()" (click)="showFilters.set(!showFilters())">
+      <span class="material-symbols-outlined">tune</span>
+      Filters
+      @if (activeFilterCount() > 0) { <span class="filter-count">{{ activeFilterCount() }}</span> }
+    </button>
+
+    @if (activeFilterCount() > 0 || search()) {
+      <button class="btn-text btn-sm" (click)="clearAll()">Clear all</button>
+    }
+
+    <span class="result-count">{{ total() }} result{{ total() === 1 ? '' : 's' }}</span>
+  </div>
+
+  <!-- Column filters -->
+  @if (showFilters()) {
+    <div class="filter-panel card">
+      <div class="field-wrapper">
+        <label>Customer</label>
+        <input type="text" placeholder="Name contains..." [ngModel]="fCustomer()" (ngModelChange)="fCustomer.set($event); page.set(0)" />
+      </div>
+      <div class="field-wrapper">
+        <label>Email</label>
+        <input type="text" placeholder="Email contains..." [ngModel]="fEmail()" (ngModelChange)="fEmail.set($event); page.set(0)" />
+      </div>
+      <div class="field-wrapper">
+        <label>Status</label>
+        <select [ngModel]="fStatus()" (ngModelChange)="fStatus.set($event); page.set(0)">
+          <option value="">All statuses</option>
+          @for (opt of statusOptions; track opt.value) {
+            <option [value]="opt.value">{{ opt.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field-wrapper">
+        <label>Event date from</label>
+        <input type="date" [ngModel]="fDateFrom()" (ngModelChange)="fDateFrom.set($event); page.set(0)" />
+      </div>
+      <div class="field-wrapper">
+        <label>Event date to</label>
+        <input type="date" [ngModel]="fDateTo()" (ngModelChange)="fDateTo.set($event); page.set(0)" />
+      </div>
+    </div>
+  }
+
+  <!-- Table -->
+  <div class="card table-card">
+    @if (loading()) {
+      <div class="table-loading">
+        @for (i of [1,2,3,4,5,6,7,8]; track i) { <div class="loading-row"></div> }
+      </div>
+    } @else if (rows().length === 0) {
+      <div class="empty-state">
+        <span class="material-symbols-outlined empty-icon">inbox</span>
+        <p>{{ hasQuery() ? 'No inquiries match your filters.' : 'No inquiries found.' }}</p>
+        @if (hasQuery()) {
+          <button class="btn-outline btn-sm" (click)="clearAll()">Clear filters</button>
+        }
+      </div>
+    } @else {
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              @for (col of columns; track col.key) {
+                <th [class.sortable]="col.sortable" [class.num]="col.num" (click)="col.sortable && sortBy(col.key)">
+                  <span class="th-inner">
+                    {{ col.label }}
+                    @if (col.sortable && sortColumn() === col.key) {
+                      <span class="material-symbols-outlined sort-icon">{{ sortDir() === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</span>
+                    }
+                  </span>
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (rental of rows(); track rental._id) {
+              <tr (click)="router.navigate(['/inquiries', rental._id])">
+                <td class="td-name">{{ rental.requester.name }}</td>
+                <td class="td-secondary">{{ rental.requester.email }}</td>
+                <td>{{ rental.dateRange.startDate | date:'MMM d, y' }}</td>
+                <td class="td-secondary num">{{ rental.items.length }}</td>
+                <td class="num">{{ rental.totalPrice | currency }}</td>
+                <td><app-status-badge [status]="rental.status" /></td>
+                <td class="td-secondary">{{ rental.createdAt | date:'MMM d, y' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <div class="page-size">
+          <span>Rows per page</span>
+          <select [ngModel]="pageSize()" (ngModelChange)="setPageSize($event)">
+            @for (size of pageSizes; track size) {
+              <option [value]="size">{{ size }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="page-nav">
+          <span class="range">{{ rangeStart() }}–{{ rangeEnd() }} of {{ total() }}</span>
+          <button class="page-btn" [disabled]="page() === 0" (click)="page.set(0)" title="First page">
+            <span class="material-symbols-outlined">first_page</span>
+          </button>
+          <button class="page-btn" [disabled]="page() === 0" (click)="page.set(page() - 1)" title="Previous page">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="page-btn" [disabled]="page() >= totalPages() - 1" (click)="page.set(page() + 1)" title="Next page">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          <button class="page-btn" [disabled]="page() >= totalPages() - 1" (click)="page.set(totalPages() - 1)" title="Last page">
+            <span class="material-symbols-outlined">last_page</span>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

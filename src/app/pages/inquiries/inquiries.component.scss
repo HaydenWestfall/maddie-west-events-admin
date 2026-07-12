@@ -1,0 +1,195 @@
+@use '../../../styles/variables' as v;
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  font-size: 18px;
+  color: v.$text-muted;
+  pointer-events: none;
+}
+
+.search-wrap .search-input { padding-left: 34px; padding-right: 34px; }
+
+.search-clear {
+  position: absolute;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: v.$text-muted;
+  padding: 4px;
+  border-radius: v.$radius-sm;
+
+  .material-symbols-outlined { font-size: 16px; }
+  &:hover { color: v.$text-primary; background: v.$surface-subtle; }
+}
+
+.filter-toggle.on { border-color: v.$action-primary; color: v.$text-primary; }
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: v.$radius-pill;
+  background: v.$action-primary;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.result-count {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: v.$text-secondary;
+  white-space: nowrap;
+}
+
+/* Filter panel */
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 20px;
+}
+
+/* Table */
+.table-card { padding: 0; overflow: hidden; }
+.table-scroll { overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: v.$text-secondary;
+    text-align: left;
+    padding: 13px 20px;
+    background: v.$surface-subtle;
+    border-bottom: 1px solid v.$border;
+    white-space: nowrap;
+    user-select: none;
+
+    &.num { text-align: right; }
+    &.sortable { cursor: pointer; }
+    &.sortable:hover { color: v.$text-primary; }
+  }
+
+  .th-inner { display: inline-flex; align-items: center; gap: 4px; }
+  .num .th-inner { flex-direction: row-reverse; }
+  .sort-icon { font-size: 15px; }
+
+  td {
+    font-size: 0.875rem;
+    color: v.$text-primary;
+    padding: 14px 20px;
+    border-bottom: 1px solid v.$border;
+    white-space: nowrap;
+
+    &.num { text-align: right; font-variant-numeric: tabular-nums; }
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { cursor: pointer; transition: background 0.15s; }
+  tbody tr:hover { background: v.$surface-subtle; }
+}
+
+.td-name { font-weight: 500; }
+.td-secondary { color: v.$text-secondary; }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid v.$border;
+  background: v.$surface-subtle;
+}
+
+.page-size, .page-nav { display: flex; align-items: center; gap: 10px; }
+
+.page-size span { font-size: 0.8125rem; color: v.$text-secondary; }
+
+.page-size select {
+  font-family: v.$font-ui;
+  font-size: 0.8125rem;
+  color: v.$text-primary;
+  background: v.$surface;
+  border: 1px solid v.$border-strong;
+  border-radius: v.$radius-sm;
+  padding: 0.3rem 0.5rem;
+  outline: none;
+  cursor: pointer;
+
+  &:focus { border-color: v.$action-primary; box-shadow: 0 0 0 3px v.$focus-ring; }
+}
+
+.range { font-size: 0.8125rem; color: v.$text-secondary; margin-right: 4px; }
+
+.page-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: v.$surface;
+  border: 1px solid v.$border-strong;
+  border-radius: v.$radius-sm;
+  color: v.$text-secondary;
+  cursor: pointer;
+  transition: v.$transition-base;
+
+  .material-symbols-outlined { font-size: 18px; }
+  &:hover:not(:disabled) { border-color: v.$text-primary; color: v.$text-primary; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+/* Empty + loading */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px;
+  gap: 12px;
+  color: v.$text-muted;
+}
+.empty-icon { font-size: 40px; opacity: 0.4; }
+
+.table-loading { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.loading-row {
+  height: 20px;
+  border-radius: v.$radius-sm;
+  background: linear-gradient(90deg, v.$border 25%, #f2f2f4 50%, v.$border 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }

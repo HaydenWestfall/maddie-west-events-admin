@@ -5,10 +5,20 @@ import { map } from 'rxjs/operators';
 import { Item } from '../models';
 
 const ADMIN_API = '/api/admin/items';
+const IMAGE_API = '/api/admin/images';
 
 @Injectable({ providedIn: 'root' })
 export class ItemService {
   private http = inject(HttpClient);
+
+  /** Uploads an image file to R2 and resolves to its public URL. */
+  uploadImage(file: File): Observable<string> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http
+      .post<{ success: boolean; data: { url: string } }>(IMAGE_API, formData)
+      .pipe(map((r) => r.data.url));
+  }
 
   getAll(params: { name?: string; category?: string } = {}): Observable<Item[]> {
     let httpParams = new HttpParams().set('limit', '200');

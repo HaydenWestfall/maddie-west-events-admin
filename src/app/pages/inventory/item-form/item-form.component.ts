@@ -12,105 +12,8 @@ import { ItemService } from '../../../core/services/item.service';
   selector: 'app-item-form',
   standalone: true,
   imports: [HeaderComponent, ReactiveFormsModule, MatAutocompleteModule],
-  template: `
-    <app-header [title]="isEdit() ? 'Edit Item' : 'New Item'" [subtitle]="isEdit() ? 'Update item details' : 'Add to inventory'">
-      <button class="btn-outline btn-sm" (click)="router.navigate(['/inventory'])">Cancel</button>
-    </app-header>
-
-    <div class="page-container">
-      <div class="form-container">
-        <form [formGroup]="form" (ngSubmit)="save()">
-          <div class="form-grid">
-            <div class="field-wrapper full-width">
-              <label>Item Name *</label>
-              <input formControlName="name" type="text" placeholder="e.g. Vintage Wooden Arch" [class.invalid]="showError('name')" />
-              @if (showError('name')) { <span class="field-error">Name is required</span> }
-            </div>
-
-            <div class="field-wrapper">
-              <label>Category</label>
-              <input
-                formControlName="category"
-                type="text"
-                placeholder="e.g. Arches & Backdrops"
-                [matAutocomplete]="auto"
-              />
-              <mat-autocomplete #auto="matAutocomplete">
-                @for (cat of filteredCategories(); track cat) {
-                  <mat-option [value]="cat">{{ cat }}</mat-option>
-                }
-              </mat-autocomplete>
-            </div>
-
-            <div class="field-wrapper">
-              <label>Price (USD) *</label>
-              <input formControlName="price" type="number" min="0" step="0.01" placeholder="0.00" [class.invalid]="showError('price')" />
-              @if (showError('price')) { <span class="field-error">A valid price is required</span> }
-            </div>
-
-            <div class="field-wrapper">
-              <label>Total Quantity</label>
-              <input formControlName="totalQuantity" type="number" min="1" placeholder="1" />
-            </div>
-
-            <div class="field-wrapper">
-              <label>Image URL</label>
-              <input formControlName="imageUrl" type="url" placeholder="https://..." />
-            </div>
-
-            <div class="field-wrapper full-width">
-              <label>Description</label>
-              <textarea formControlName="description" rows="4" placeholder="Describe this item..."></textarea>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            @if (isEdit()) {
-              <button type="button" class="btn-outline btn-sm" (click)="router.navigate(['/inventory'])">
-                Discard Changes
-              </button>
-            }
-            <button type="submit" class="btn-primary" [disabled]="saving()">
-              {{ saving() ? 'Saving...' : (isEdit() ? 'Save Changes' : 'Create Item') }}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  `,
-  styles: [`
-    @use '../../../../styles/variables' as v;
-
-    .form-container { max-width: 680px; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px 32px;
-      margin-bottom: 40px;
-    }
-
-    .full-width { grid-column: 1 / -1; }
-
-    .form-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-      padding-top: 24px;
-      border-top: 1px solid v.$border;
-    }
-
-    ::ng-deep .mat-mdc-autocomplete-panel {
-      border-radius: v.$radius-md !important;
-      border: 1px solid v.$border !important;
-      box-shadow: v.$shadow-lg !important;
-    }
-
-    ::ng-deep .mat-mdc-option {
-      font-family: v.$font-ui !important;
-      font-size: 0.8rem !important;
-    }
-  `]
+  templateUrl: './item-form.component.html',
+  styleUrl: './item-form.component.scss'
 })
 export class ItemFormComponent implements OnInit {
   router = inject(Router);
@@ -122,13 +25,15 @@ export class ItemFormComponent implements OnInit {
   isEdit = signal(false);
   saving = signal(false);
   categories = signal<string[]>([]);
+  images = signal<string[]>([]);
+  uploading = signal(false);
+  dragging = signal(false);
 
   form = this.fb.group({
     name: ['', Validators.required],
     category: [''],
     price: [null as number | null, [Validators.required, Validators.min(0)]],
     totalQuantity: [1, [Validators.required, Validators.min(1)]],
-    imageUrl: [''],
     description: [''],
   });
 
@@ -155,9 +60,9 @@ export class ItemFormComponent implements OnInit {
           category: item.category ?? '',
           price: item.price as unknown as number,
           totalQuantity: item.totalQuantity,
-          imageUrl: item.images?.[0] ?? '',
           description: item.description ?? '',
         });
+        this.images.set(item.images ?? []);
       });
     }
   }
@@ -165,6 +70,59 @@ export class ItemFormComponent implements OnInit {
   showError(field: string): boolean {
     const ctrl = this.form.get(field);
     return !!(ctrl?.invalid && ctrl?.touched);
+  }
+
+  onFilesSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files?.length) {
+      this.uploadFiles(Array.from(input.files));
+    }
+    input.value = ''; // allow re-selecting the same file
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+    this.dragging.set(true);
+  }
+
+  onDragLeave(event: DragEvent): void {
+    event.preventDefault();
+    this.dragging.set(false);
+  }
+
+  onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.dragging.set(false);
+    const files = Array.from(event.dataTransfer?.files ?? []).filter((f) =>
+      f.type.startsWith('image/')
+    );
+    if (files.length) this.uploadFiles(files);
+  }
+
+  removeImage(index: number): void {
+    this.images.update((imgs) => imgs.filter((_, i) => i !== index));
+  }
+
+  private uploadFiles(files: File[]): void {
+    this.uploading.set(true);
+    let remaining = files.length;
+    const done = () => {
+      remaining -= 1;
+      if (remaining === 0) this.uploading.set(false);
+    };
+    for (const file of files) {
+      this.itemService.uploadImage(file).subscribe({
+        next: (url) => {
+          this.images.update((imgs) => [...imgs, url]);
+          done();
+        },
+        error: (err) => {
+          const message = err?.error?.message ?? 'Failed to upload image';
+          this.snackBar.open(message, '', { duration: 3000 });
+          done();
+        },
+      });
+    }
   }
 
   save(): void {
@@ -178,7 +136,7 @@ export class ItemFormComponent implements OnInit {
       category: raw.category ?? '',
       price: raw.price ?? 0,
       totalQuantity: raw.totalQuantity ?? 1,
-      images: raw.imageUrl ? [raw.imageUrl] : [],
+      images: this.images(),
       description: raw.description ?? '',
       active: true,
     };

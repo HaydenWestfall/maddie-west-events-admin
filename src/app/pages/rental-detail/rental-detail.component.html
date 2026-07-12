@@ -1,0 +1,148 @@
+@if (loading()) {
+  <app-header title="Loading..." />
+  <div class="page-container"><div class="skeleton-block"></div></div>
+} @else if (!rental()) {
+  <app-header title="Not Found" />
+  <div class="page-container">
+    <p class="text-secondary">This inquiry could not be found.</p>
+  </div>
+} @else {
+  <app-header [title]="rental()!.requester.name" subtitle="Inquiry Detail">
+    <app-status-badge [status]="rental()!.status" />
+  </app-header>
+
+  <div class="page-container">
+    <div class="detail-grid">
+      <!-- Left: Customer + Event -->
+      <div>
+        <div class="card info-card">
+          <h3>Customer</h3>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Name</span>
+              <span class="info-value">{{ rental()!.requester.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Email</span>
+              <span class="info-value">{{ rental()!.requester.email }}</span>
+            </div>
+            @if (rental()!.requester.phone) {
+              <div class="info-row">
+                <span class="info-label">Phone</span>
+                <span class="info-value">{{ rental()!.requester.phone }}</span>
+              </div>
+            }
+            @if (rental()!.requester.notes) {
+              <div class="info-row">
+                <span class="info-label">Notes</span>
+                <span class="info-value">{{ rental()!.requester.notes }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="card info-card" style="margin-top: 16px;">
+          <h3>Event</h3>
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-label">Rental Start</span>
+              <span class="info-value">{{ rental()!.dateRange.startDate | date:'EEEE, MMMM d, y' }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Rental End</span>
+              <span class="info-value">{{ rental()!.dateRange.endDate | date:'EEEE, MMMM d, y' }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Submitted</span>
+              <span class="info-value">{{ rental()!.createdAt | date:'MMM d, y' }}</span>
+            </div>
+            @if (lastStatusAt()) {
+              <div class="info-row">
+                <span class="info-label">Last Updated</span>
+                <span class="info-value">{{ lastStatusAt() | date:'MMM d, y' }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        @if (rejectionReason()) {
+          <div class="card denial-card" style="margin-top: 16px;">
+            <h3>Rejection Reason</h3>
+            <p class="denial-text">{{ rejectionReason() }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Right: Items + Total + Actions -->
+      <div>
+        <div class="card">
+          <h3 style="margin-bottom: 16px;">Rental Items</h3>
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (line of rental()!.items; track $index) {
+                <tr>
+                  <td>{{ line.itemName }}</td>
+                  <td class="td-secondary">{{ line.quantity }}</td>
+                  <td class="td-secondary">{{ line.pricePerItem | currency }}</td>
+                  <td>{{ line.subtotal | currency }}</td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="3" class="total-label">Total</td>
+                <td class="total-value">{{ rental()!.totalPrice | currency }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="action-bar card" style="margin-top: 16px;">
+          @switch (rental()!.status) {
+            @case ('PENDING') {
+              <p class="action-hint">Review this inquiry and respond to the customer.</p>
+              <div class="action-buttons">
+                <button class="btn-danger" (click)="reject()">Reject Inquiry</button>
+                <button class="btn-primary" (click)="approve()">Approve Inquiry</button>
+              </div>
+            }
+            @case ('APPROVED') {
+              <p class="action-hint">
+                This inquiry has been approved. Mark it as paid once the customer completes their Venmo payment.
+              </p>
+              <div class="action-buttons">
+                <button class="btn-primary" (click)="markPaid()">Mark as Paid</button>
+              </div>
+            }
+            @case ('REJECTED') {
+              <div class="status-confirmation rejected">
+                <span class="material-symbols-outlined">cancel</span>
+                This inquiry was rejected.
+              </div>
+            }
+            @case ('PAID') {
+              <div class="status-confirmation paid">
+                <span class="material-symbols-outlined">paid</span>
+                This booking has been paid.
+              </div>
+            }
+            @case ('CANCELLED') {
+              <div class="status-confirmation cancelled">
+                <span class="material-symbols-outlined">block</span>
+                This inquiry was cancelled@if (cancellationReason()) { — {{ cancellationReason() }} }.
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

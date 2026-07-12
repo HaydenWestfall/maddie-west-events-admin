@@ -1,0 +1,99 @@
+<app-header title="Dashboard" subtitle="Overview" />
+
+<div class="page-container">
+  <div class="stats-grid">
+    <app-stat-card
+      label="Pending Inquiries"
+      [value]="stats()?.pendingRentals ?? '—'"
+      subtext="Awaiting review"
+      (click)="router.navigate(['/inquiries'], { queryParams: { status: 'PENDING' } })"
+      link="/inquiries"
+    />
+    <app-stat-card
+      label="Approved Bookings"
+      [value]="stats()?.upcomingRentals ?? '—'"
+      subtext="Currently approved"
+    />
+    <app-stat-card
+      label="Revenue This Month"
+      [value]="(stats()?.revenueThisMonth | currency:'USD':'symbol':'1.0-0') ?? '—'"
+      subtext="From paid rentals"
+    />
+    <app-stat-card
+      label="Active Inventory"
+      [value]="stats()?.activeItems ?? '—'"
+      subtext="Items available to rent"
+      (click)="router.navigate(['/inventory'])"
+      link="/inventory"
+    />
+  </div>
+
+  <div class="panels-grid">
+    <div class="card">
+      <div class="panel-header">
+        <h3>Recent Inquiries</h3>
+        <button class="btn-text btn-sm" (click)="router.navigate(['/inquiries'])">View all</button>
+      </div>
+
+      @if (loadingRentals()) {
+        <div class="loading-rows">
+          @for (i of [1,2,3,4,5]; track i) { <div class="loading-row"></div> }
+        </div>
+      } @else if (pendingRentals().length === 0) {
+        <p class="empty-state">No pending inquiries.</p>
+      } @else {
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Date Range</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (rental of pendingRentals(); track rental._id) {
+              <tr (click)="router.navigate(['/inquiries', rental._id])">
+                <td>{{ rental.requester.name }}</td>
+                <td>{{ rental.dateRange.startDate | date:'MMM d' }} – {{ rental.dateRange.endDate | date:'MMM d, y' }}</td>
+                <td>{{ rental.totalPrice | currency }}</td>
+                <td><app-status-badge [status]="rental.status" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+    <div class="card">
+      <div class="panel-header">
+        <h3>Approved Bookings</h3>
+        <button class="btn-text btn-sm" (click)="router.navigate(['/inquiries'], { queryParams: { status: 'APPROVED' } })">View all</button>
+      </div>
+
+      @if (loadingApproved()) {
+        <div class="loading-rows">
+          @for (i of [1,2,3,4,5]; track i) { <div class="loading-row"></div> }
+        </div>
+      } @else if (approvedRentals().length === 0) {
+        <p class="empty-state">No approved bookings.</p>
+      } @else {
+        <div class="upcoming-list">
+          @for (rental of approvedRentals(); track rental._id) {
+            <div class="upcoming-item" (click)="router.navigate(['/inquiries', rental._id])">
+              <div class="upcoming-date">
+                <span class="date-month">{{ rental.dateRange.startDate | date:'MMM' | uppercase }}</span>
+                <span class="date-day">{{ rental.dateRange.startDate | date:'d' }}</span>
+              </div>
+              <div class="upcoming-info">
+                <div class="upcoming-name">{{ rental.requester.name }}</div>
+                <div class="upcoming-items">{{ rental.items.length }} item{{ rental.items.length !== 1 ? 's' : '' }}</div>
+              </div>
+              <app-status-badge [status]="rental.status" />
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

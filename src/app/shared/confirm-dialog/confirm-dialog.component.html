@@ -1,0 +1,22 @@
+<div class="dialog">
+  <div class="dialog-header">
+    <h2>{{ data.title }}</h2>
+  </div>
+  <div class="dialog-body">
+    <p>{{ data.message }}</p>
+    @if (data.reasonField) {
+      <div class="field-wrapper" style="margin-top: 20px;">
+        <label>{{ data.reasonField.label }}</label>
+        <textarea [(ngModel)]="reason" [placeholder]="data.reasonField.placeholder" rows="3"></textarea>
+      </div>
+    }
+  </div>
+  <div class="dialog-actions">
+    <button class="btn-outline btn-sm" (click)="cancel()">
+      {{ data.cancelLabel ?? 'Cancel' }}
+    </button>
+    <button class="btn-sm" [class]="data.dangerous ? 'btn-danger' : 'btn-primary'" (click)="confirm()">
+      {{ data.confirmLabel ?? 'Confirm' }}
+    </button>
+  </div>
+</div>

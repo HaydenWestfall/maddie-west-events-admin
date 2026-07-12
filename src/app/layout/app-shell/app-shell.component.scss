@@ -1,0 +1,14 @@
+@use '../../../styles/variables' as v;
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: v.$sidebar-width;
+  background: v.$background;
+  min-height: 100vh;
+  overflow-y: auto;
+}

@@ -1,0 +1,24 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="brand-name">Maddie West Events</span>
+      <span class="brand-sub">Admin Portal</span>
+    </div>
+
+    <div class="login-divider"></div>
+
+    <div class="login-body">
+      <p class="login-hint">
+        Sign in with your authorized Google account to continue.
+      </p>
+
+      @if (error()) {
+        <div class="login-error">{{ error() }}</div>
+      }
+
+      <div class="google-btn-wrapper" #googleBtn></div>
+    </div>
+  </div>
+
+  <p class="login-footer">Maddie West Events &copy; {{ year }}</p>
+</div>

@@ -1,0 +1,7 @@
+<div class="stat-card" [class.clickable]="!!link()">
+  <div class="stat-label">{{ label() }}</div>
+  <div class="stat-value">{{ value() }}</div>
+  @if (subtext()) {
+    <div class="stat-subtext">{{ subtext() }}</div>
+  }
+</div>

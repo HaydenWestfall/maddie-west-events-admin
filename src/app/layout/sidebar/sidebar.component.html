@@ -1,0 +1,33 @@
+<nav class="sidebar">
+  <div class="wordmark">
+    <span class="wordmark-main">Maddie West</span>
+    <span class="wordmark-sub">Events · Admin</span>
+  </div>
+
+  <ul class="nav-list">
+    @for (item of navItems; track item.route) {
+      <li>
+        <a [routerLink]="item.route"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+           class="nav-link">
+          <span class="material-symbols-outlined nav-icon">{{ item.icon }}</span>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+
+  <div class="sidebar-footer">
+    @if (user()) {
+      <div class="user-info">
+        <div class="user-avatar">{{ (user()?.email ?? '?').charAt(0).toUpperCase() }}</div>
+        <div class="user-email">{{ user()?.email }}</div>
+      </div>
+    }
+    <button class="logout-btn" (click)="auth.logout()">
+      <span class="material-symbols-outlined" style="font-size: 18px;">logout</span>
+      Sign out
+    </button>
+  </div>
+</nav>
