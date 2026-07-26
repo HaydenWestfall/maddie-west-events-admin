@@ -3,9 +3,10 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Item } from '../models';
+import { ADMIN_API_BASE } from '../api';
 
-const ADMIN_API = '/api/admin/items';
-const IMAGE_API = '/api/admin/images';
+const ADMIN_API = `${ADMIN_API_BASE}/items`;
+const IMAGE_API = `${ADMIN_API_BASE}/images`;
 
 @Injectable({ providedIn: 'root' })
 export class ItemService {

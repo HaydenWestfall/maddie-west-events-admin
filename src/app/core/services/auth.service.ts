@@ -3,10 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthUser } from '../models';
+import { API_BASE } from '../api';
 
 const TOKEN_KEY = 'mwe_admin_token';
 const USER_KEY = 'mwe_admin_user';
-const API = '/api';
+const API = API_BASE;
 
 interface GoogleLoginApiResponse {
   success: boolean;

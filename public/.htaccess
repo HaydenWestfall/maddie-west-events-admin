@@ -1,0 +1,33 @@
+# Hostinger (LiteSpeed) config for the admin SPA.
+
+# Google Identity Services opens a popup and talks back via window.postMessage.
+# The default COOP severs that channel, which is the "Cross-Origin-Opener-Policy
+# policy would block the window.postMessage call" warning in the console.
+<IfModule mod_headers.c>
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+</IfModule>
+
+# Angular owns the routing, so every path that is not a real file must serve
+# index.html. Without this, refreshing /dashboard returns the host's 404 page.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+# Hashed bundles are immutable; index.html must never be cached or users keep
+# loading an old build that points at stale asset names.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "index\.html$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

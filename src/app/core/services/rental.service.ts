@@ -3,8 +3,9 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { RentalRequest, RentalRequestStatus } from '../models';
+import { ADMIN_API_BASE } from '../api';
 
-const API = '/api/admin/rental-requests';
+const API = `${ADMIN_API_BASE}/rental-requests`;
 
 export type RentalSortKey =
   | 'customer'
