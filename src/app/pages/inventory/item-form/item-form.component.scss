@@ -69,6 +69,27 @@
 .thumb .remove:hover { background: rgba(0, 0, 0, 0.85); }
 .thumb .remove .material-symbols-outlined { font-size: 15px; }
 
+.make-primary {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 4px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-family: v.$font-ui;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 2px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.thumb:hover .make-primary { opacity: 1; }
+.make-primary:hover { background: v.$action-primary; }
+
 .add-tile {
   display: flex;
   flex-direction: column;

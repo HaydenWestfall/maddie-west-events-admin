@@ -103,6 +103,16 @@ export class ItemFormComponent implements OnInit {
     this.images.update((imgs) => imgs.filter((_, i) => i !== index));
   }
 
+  setPrimaryImage(index: number): void {
+    this.images.update((imgs) => {
+      if (index <= 0 || index >= imgs.length) return imgs;
+      const next = [...imgs];
+      const [img] = next.splice(index, 1);
+      next.unshift(img);
+      return next;
+    });
+  }
+
   private uploadFiles(files: File[]): void {
     this.uploading.set(true);
     let remaining = files.length;

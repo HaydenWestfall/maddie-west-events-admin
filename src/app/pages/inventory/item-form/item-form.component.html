@@ -55,7 +55,13 @@
             @for (img of images(); track img; let i = $index) {
               <div class="thumb" [class.primary]="i === 0">
                 <img [src]="img" alt="" />
-                @if (i === 0) { <span class="primary-tag">Primary</span> }
+                @if (i === 0) {
+                  <span class="primary-tag">Primary</span>
+                } @else {
+                  <button type="button" class="make-primary" (click)="setPrimaryImage(i)">
+                    Make primary
+                  </button>
+                }
                 <button type="button" class="remove" (click)="removeImage(i)" aria-label="Remove image">
                   <span class="material-symbols-outlined">close</span>
                 </button>
